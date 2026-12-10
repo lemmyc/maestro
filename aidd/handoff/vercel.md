@@ -5,7 +5,7 @@ Máy chưa cài Vercel CLI và chưa có token, nên dùng **Vercel Git Integrat
 ## Các bước
 
 1. Vào https://vercel.com/new và đăng nhập bằng GitHub.
-2. **Import Git Repository** → chọn repo `maestro` (nếu không thấy repo, cấp quyền cho Vercel GitHub App tại "Adjust GitHub App Permissions").
+2. **Import Git Repository** → chọn repo `lemmyc/maestro` (private) (nếu không thấy repo, cấp quyền cho Vercel GitHub App tại "Adjust GitHub App Permissions").
 3. Vercel tự nhận Vite. Kiểm tra lại:
    - Framework Preset: **Vite**
    - Build Command: `pnpm build`

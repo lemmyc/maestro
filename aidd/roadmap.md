@@ -6,7 +6,7 @@
 - [x] PRODUCT.md, bộ thư mục AIDD, spec v0.1, ADR stack
 - [x] Chốt hướng thiết kế: Belle Époque
 - [x] Prototype màn Luyện chạy được (2 dạng bài, cài đặt, kết quả)
-- [ ] Tạo repo GitHub, push lần đầu
+- [x] Tạo repo GitHub private `lemmyc/maestro`, push lần đầu (2026-12-10)
 - [ ] Người dùng nối Vercel (xem `handoff/vercel.md`)
 
 ## M0.5: Nhận diện và trang chủ (S002)
