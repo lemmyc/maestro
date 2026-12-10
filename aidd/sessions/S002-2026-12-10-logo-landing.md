@@ -38,7 +38,7 @@
 
 ## Bước tiếp theo
 1. Người dùng xem trang chủ và logo.
-2. Tạo repo và push, người dùng nối Vercel.
+2. Tạo repo và push, người dùng nối Vercel. **Xong:** repo `lemmyc/maestro` (public); Vercel CLI cài global, project `maestro` nối GitHub, deploy production tại https://maestro-eta-puce.vercel.app (`/` và `/doc-not` trả 200, không bật Deployment Protection).
 3. PWA và icon.
 
 ## Retro

@@ -7,7 +7,7 @@
 - [x] Chốt hướng thiết kế: Belle Époque
 - [x] Prototype màn Luyện chạy được (2 dạng bài, cài đặt, kết quả)
 - [x] Tạo repo GitHub `lemmyc/maestro` (public), push lần đầu (2026-12-10)
-- [ ] Người dùng nối Vercel (xem `handoff/vercel.md`)
+- [x] Vercel: project `maestro` nối Git, tự deploy khi push `main`. Production: https://maestro-eta-puce.vercel.app
 
 ## M0.5: Nhận diện và trang chủ (S002)
 - [ ] Logo chính thức: chờ người dùng tự tạo ảnh ("Tóc bay" đang là logo tạm)
