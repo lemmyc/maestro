@@ -1,0 +1,29 @@
+.staff {
+  width: 100%;
+  display: block;
+}
+
+.staff svg {
+  display: block;
+  overflow: visible;
+}
+
+.staff__lines line,
+.staff__ledger {
+  stroke: var(--c-ink);
+}
+
+.staff__clef,
+.staff__note path {
+  fill: var(--c-ink);
+}
+
+.staff__note {
+  animation: note-in 180ms var(--ease-out) both;
+}
+
+@keyframes note-in {
+  from {
+    opacity: 0;
+  }
+}

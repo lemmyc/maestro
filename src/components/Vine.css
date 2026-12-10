@@ -1,0 +1,62 @@
+.vine {
+  width: 100%;
+  pointer-events: none;
+}
+
+.vine svg {
+  display: block;
+  overflow: visible;
+}
+
+.vine__rest {
+  fill: none;
+  stroke: var(--c-gilt);
+  stroke-opacity: 0.45;
+  stroke-width: 1.25;
+}
+
+.vine__stem {
+  fill: none;
+  stroke: var(--c-gilt);
+  stroke-width: 2.75;
+  stroke-linecap: round;
+  transition: stroke-dashoffset var(--dur-grow) var(--ease-out);
+}
+
+.vine__tip {
+  fill: var(--c-ground);
+  stroke: var(--c-gilt);
+  stroke-width: 1.75;
+}
+
+.vine__orn {
+  animation: orn-in var(--dur-grow) var(--ease-out) both;
+  transform-box: fill-box;
+}
+
+.vine__orn--fast path {
+  fill: var(--c-sage);
+}
+
+.vine__orn--slow line {
+  stroke: var(--c-gilt);
+  stroke-width: 1.5;
+}
+
+.vine__orn--slow ellipse {
+  fill: var(--c-gilt);
+}
+
+.vine__orn--wrong ellipse {
+  fill: var(--c-rose);
+}
+
+.vine__heart {
+  fill: var(--c-gilt);
+}
+
+@keyframes orn-in {
+  from {
+    opacity: 0;
+  }
+}

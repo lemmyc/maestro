@@ -1,0 +1,145 @@
+.practice {
+  min-height: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding: max(env(safe-area-inset-top), 18px) max(env(safe-area-inset-right), 18px) max(env(safe-area-inset-bottom), 18px)
+    max(env(safe-area-inset-left), 18px);
+}
+
+.practice__top {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: 48px;
+}
+
+.practice__home {
+  margin-left: -6px;
+  text-decoration: none;
+}
+
+.practice__count {
+  margin-left: auto;
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+
+.practice__count-of {
+  color: var(--c-ink-soft);
+  font-weight: 400;
+}
+
+.practice__settings {
+  width: 44px;
+  height: 44px;
+  margin-right: -8px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  display: grid;
+  place-items: center;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.practice__settings:hover {
+  background: var(--c-ink-faint);
+}
+
+.practice__settings svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--c-ink);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+
+.practice__sub {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--c-sage-deep);
+}
+
+.practice .vine {
+  margin: 0 calc(-1 * max(env(safe-area-inset-right), 18px)) 0 0;
+  width: calc(100% + max(env(safe-area-inset-right), 18px));
+}
+
+.practice__stage {
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+  margin: 0 calc(-1 * max(env(safe-area-inset-right), 18px)) 0 calc(-1 * max(env(safe-area-inset-left), 18px));
+  min-height: 160px;
+}
+
+.practice__ask {
+  margin: var(--sp-3) 0 var(--sp-3);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.practice__pad {
+  flex: none;
+}
+
+/* fixed-height feedback well: nothing above it moves when it fills */
+.practice__feedback {
+  flex: none;
+  min-height: 92px;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding-top: var(--sp-4);
+}
+
+.fb-ok {
+  margin: 0;
+  font-weight: 600;
+  color: var(--c-correct);
+}
+
+.fb-wrong {
+  flex: 1;
+  min-width: 0;
+}
+
+.fb-wrong__name {
+  margin: 0;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.fb-wrong__name .latin {
+  font-weight: 400;
+  color: var(--c-ink-soft);
+}
+
+.fb-wrong__hint {
+  margin: 2px 0 0;
+  font-size: var(--fs-sm);
+  color: var(--c-ink-soft);
+  line-height: 1.4;
+}
+
+.fb-next {
+  flex: none;
+  height: 52px;
+  min-width: 104px;
+  padding: 0 var(--sp-6);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--c-ink);
+  color: var(--c-ground);
+  font-weight: 700;
+  box-shadow: var(--shadow-key);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.fb-next:active {
+  transform: scale(0.97);
+}

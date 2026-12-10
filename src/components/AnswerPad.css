@@ -1,0 +1,247 @@
+.pad {
+  width: 100%;
+}
+
+/* ---------- keys ---------- */
+
+.key {
+  position: relative;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 48px;
+  background: var(--c-ground-raised);
+  color: var(--c-ink);
+  box-shadow: var(--shadow-key);
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.key:active:not([aria-disabled]) {
+  transform: translateY(1px) scale(0.97);
+  box-shadow: 0 1px 0 rgba(47, 42, 53, 0.08);
+}
+
+@media (hover: hover) {
+  .key:hover:not([aria-disabled]) {
+    transform: translateY(-1px);
+  }
+}
+
+.key__main {
+  font-weight: 600;
+  line-height: 1;
+}
+
+.key__sub {
+  font-size: var(--fs-xs);
+  line-height: 1;
+  color: var(--note-sub);
+  letter-spacing: 0.04em;
+}
+
+.key__mark {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* states */
+.key--dim {
+  opacity: 0.38;
+}
+
+.key--correct {
+  background: var(--c-correct) !important;
+  color: #fff;
+  box-shadow: 0 0 0 3px var(--c-ground), 0 0 0 5px var(--c-correct);
+}
+
+.key--correct .key__sub {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.key--wrong {
+  background: var(--c-ground-raised) !important;
+  color: var(--c-wrong);
+  box-shadow: inset 0 0 0 1.5px var(--c-wrong);
+}
+
+.key--wrong .key__main {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.key--wrong .key__sub {
+  color: var(--c-wrong);
+}
+
+/* ---------- note names: arched lithograph tiles ---------- */
+
+.pad--names {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 10px;
+}
+
+.key--note {
+  grid-column: span 2;
+  height: 76px;
+  border-radius: var(--r-arch);
+  background: var(--tone);
+  padding-top: 6px;
+}
+
+/* stagger the second row like a melodic line */
+.key--note:nth-child(5) {
+  grid-column: 2 / span 2;
+}
+
+.key--note::before {
+  /* an inner arch, drawn like the border of a lithograph plate */
+  content: '';
+  position: absolute;
+  inset: 5px 5px auto;
+  height: 40px;
+  border: 1.25px solid rgba(47, 42, 53, 0.16);
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+  pointer-events: none;
+}
+
+.key--note.key--correct::before {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.key--note .key__main {
+  font-size: 1.375rem;
+}
+
+.key--note .key__mark {
+  top: auto;
+  bottom: 9px;
+  right: 50%;
+  transform: translateX(50%);
+  display: none;
+}
+
+.key--note.key--correct .key__sub,
+.key--note.key--wrong .key__sub {
+  visibility: hidden;
+}
+
+.key--note.key--correct .key__mark,
+.key--note.key--wrong .key__mark {
+  display: block;
+}
+
+/* ---------- positions ---------- */
+
+.pad--positions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pad__row {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.pad__rowlabel {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--c-ink-soft);
+}
+
+.pad__keys {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 5), 1fr);
+  gap: 8px;
+}
+
+/* spaces sit between the lines, offset by half a key */
+.pad__keys--spaces {
+  padding-inline: calc((100% - 4 * 8px) / 10);
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.pad__keys--chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.key--pos {
+  height: 56px;
+  border-radius: var(--r-arch);
+}
+
+.key--pos .key__main {
+  font-family: var(--font-latin);
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+/* a line key carries its line */
+.key--line::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 50%;
+  height: 1.5px;
+  background: currentColor;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.key--line .key__main {
+  background: var(--c-ground-raised);
+  padding: 0 3px;
+  position: relative;
+  z-index: 1;
+}
+
+.key--line.key--correct .key__main {
+  background: var(--c-correct);
+}
+
+.key--space {
+  background: #e2ebe2;
+}
+
+.key--space.key--wrong .key__main,
+.key--line.key--wrong .key__main {
+  background: transparent;
+}
+
+.pad__keys--chips .key--pos {
+  height: 48px;
+  padding: 0 14px;
+  flex: 1 1 auto;
+  border-radius: var(--r-pill);
+}
+
+.pad__keys--chips .key__main {
+  font-family: var(--font-vi);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
